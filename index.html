@@ -89,7 +89,8 @@ footer.page { border-top:1px solid var(--border); padding:20px 28px; font-size:1
 .lightbox img { max-width:100%; max-height:100%; background:#fff; border-radius:6px; }
 .menu-btn { display:none; }
 @media (max-width:1200px) { .layout { grid-template-columns:280px minmax(0,1fr); } aside.right { display:none; } }
-@media (max-width:860px) { .layout { grid-template-columns:1fr; } nav.left { display:none; } nav.left.open { display:block; position:fixed; inset:56px 0 0 0; z-index:30; } .menu-btn { display:inline-block; } main { padding:20px; } h1.title { font-size:30px; } .top-nav { display:none; } }
+.short { display:none; }
+@media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } .top-row { gap:10px; padding:10px 14px; } .brand { font-size:16px; gap:8px; } .brand .sep, .brand .sub { display:none; } .btn { padding:5px 10px; font-size:13px; } .long { display:none; } .short { display:inline; } .banner { font-size:13px; padding:10px 16px; } main table { display:block; overflow-x:auto; } main p, main li, figcaption, td { overflow-wrap:anywhere; } nav.left { display:none; } nav.left.open { display:block; position:fixed; inset:56px 0 0 0; z-index:30; } .menu-btn { display:inline-block; } main { padding:20px; } h1.title { font-size:30px; } .top-nav { display:none; } }
 @media print { header.top, .banner, nav.left, aside.right, .feedback, .lightbox { display:none !important; } .layout { display:block; } main { padding:0; } :root, [data-theme="dark"] { --bg:#fff; --text:#000; --text-2:#444; --row-alt:#f7f7f7; --code-bg:#f7f7f7; } pre { max-height:none; } figure { break-inside:avoid; } }
 </style>
 </head>
@@ -97,11 +98,11 @@ footer.page { border-top:1px solid var(--border); padding:20px 28px; font-size:1
 <header class="top">
   <div class="top-row">
     <button class="btn menu-btn" id="menuBtn" aria-label="Abrir índice">☰</button>
-    <div class="brand"><span class="mark">E</span><span>Efervescentes</span><span class="sep"></span><span style="font-weight:400">Reto Auditoría FEMSA</span></div>
+    <div class="brand"><span class="mark">E</span><span>Efervescentes</span><span class="sep"></span><span class="sub" style="font-weight:400">Reto Auditoría FEMSA</span></div>
     <nav class="top-nav"><a href="#resumen-ejecutivo">Resumen</a><a href="#4-modelado">Modelado</a><a href="#7-analisis-de-la-informacion">Hallazgos</a><a href="#9-conclusion-individual">Conclusión</a><a href="#anexos">Anexos</a></nav>
     <div class="spacer"></div>
-    <button class="btn" id="themeBtn">Tema claro</button>
-    <a class="btn primary" href="https://github.com/Efervescentes/reto-femsa-ximena-serna" target="_blank" rel="noopener">Abrir repositorio</a>
+    <button class="btn" id="themeBtn" aria-label="Cambiar tema"><span class="long">Tema claro</span><span class="short">☀</span></button>
+    <a class="btn primary" href="https://github.com/Efervescentes/reto-femsa-ximena-serna" target="_blank" rel="noopener"><span class="long">Abrir repositorio</span><span class="short">Repo</span></a>
   </div>
 </header>
 <div class="banner">ⓘ EVIDENCIA 2 · TI2006B Soporte analítico para la toma de decisiones · Grupo 303 · Dr. Servio Palacios Interiano y Mtra. Claudia Aja Leyva</div>
@@ -1238,7 +1239,7 @@ FROM niveles;</code></pre>
 <script>
 (function(){
   var root=document.documentElement, btn=document.getElementById('themeBtn');
-  function setTheme(t){ root.setAttribute('data-theme',t); btn.textContent = t==='dark' ? 'Tema claro' : 'Tema oscuro'; try{localStorage.setItem('ev2-theme',t);}catch(e){} }
+  function setTheme(t){ root.setAttribute('data-theme',t); btn.innerHTML = t==='dark' ? '<span class="long">Tema claro</span><span class="short">☀</span>' : '<span class="long">Tema oscuro</span><span class="short">☾</span>'; try{localStorage.setItem('ev2-theme',t);}catch(e){} }
   try{ var s=localStorage.getItem('ev2-theme'); if(s) setTheme(s); }catch(e){}
   btn.addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'); });
   document.getElementById('menuBtn').addEventListener('click',function(){ document.getElementById('leftNav').classList.toggle('open'); });
